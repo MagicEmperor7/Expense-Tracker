@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Android App Components Guide</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.5; color: #333; max-width: 850px; margin: 0 auto; padding: 20px; background: #f4f4f4; }
+        .container { background: white; padding: 50px; box-shadow: 0 0 15px rgba(0,0,0,0.1); }
+        h1 { color: #1a237e; text-align: center; border-bottom: 3px solid #1a237e; padding-bottom: 15px; margin-bottom: 30px; }
+        h2 { color: #0d47a1; margin-top: 30px; border-bottom: 1px solid #eee; padding-bottom: 8px; font-size: 1.5em; }
+        h3 { color: #00695c; margin-top: 0; font-size: 1.1em; margin-bottom: 5px; }
+        p { margin: 5px 0 10px 0; font-size: 0.95em; }
+        ul { margin: 5px 0 10px 25px; padding: 0; }
+        li { margin-bottom: 4px; font-size: 0.95em; }
+        .feature-section { margin-bottom: 35px; page-break-inside: avoid; }
+        .code-block { background: #f5f5f5; padding: 12px; border-left: 5px solid #0d47a1; font-family: 'Consolas', 'Monaco', monospace; font-size: 0.85em; overflow-x: auto; margin: 10px 0; color: #2c3e50; }
+        .summary { background-color: #e3f2fd; padding: 8px 12px; border-radius: 4px; color: #0d47a1; font-weight: 600; font-size: 0.9em; margin-top: 10px; display: block; }
+        .toc { background: #e8eaf6; padding: 20px; border-radius: 8px; margin-bottom: 40px; }
+        .toc h3 { color: #1a237e; margin-bottom: 15px; }
+        .toc a { text-decoration: none; color: #303f9f; display: block; margin: 6px 0; font-weight: 500; }
+        .toc a:hover { text-decoration: underline; color: #1a237e; }
+        .file-map { background: #fff8e1; padding: 20px; border-radius: 8px; border: 1px solid #ffe082; margin-top: 40px; page-break-inside: avoid; }
+        .label { font-weight: bold; color: #444; }
+        
+        @media print {
+            body { background: white; margin: 0; padding: 0; }
+            .container { box-shadow: none; padding: 20px; width: 100%; max-width: 100%; }
+            .toc { display: none; } /* Optional: hide TOC in print if needed, but usually good to keep */
+            h2 { color: #000; border-bottom: 1px solid #000; }
+            .code-block { border-left: 5px solid #ccc; background: #eee; }
+            .summary { background-color: #eee; color: #000; border: 1px solid #ccc; }
+            a { text-decoration: none; color: black; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Android App Components: A Concise Guide</h1>
+        <p style="text-align: center; font-style: italic; margin-bottom: 30px;">A practical, simple guide for Android Studio projects.</p>
+        
+        <div class="toc">
+            <h3>Table of Contents</h3>
+            <a href="#intents">1. Intents (Explicit & Implicit)</a>
+            <a href="#fragments">2. Fragments</a>
+            <a href="#layouts">3. Layouts (ConstraintLayout, LinearLayout)</a>
+            <a href="#styles">4. Styles & Themes</a>
+            <a href="#bars">5. ProgressBar, RatingBar, SeekBar</a>
+            <a href="#spinners">6. Spinners</a>
+            <a href="#toggles">7. CheckBox & ToggleButton</a>
+            <a href="#media">8. Audio & Video Features</a>
+            <a href="#dialogs">9. Dialog Boxes</a>
+            <a href="#notifications">10. Notifications</a>
+            <a href="#toast">11. Toast Messages</a>
+            <a href="#menus">12. Menus</a>
+            <a href="#other">13. Other Useful Features</a>
+            <a href="#filemap">Project File Map</a>
+        </div>
+
+        <div id="intents" class="feature-section">
+            <h2>1. Intents (Explicit & Implicit)</h2>
+            <p><span class="label">What it is:</span> A messaging object used to request an action from another app component.</p>
+            <p><span class="label">Why it’s used:</span> To move between screens (activities) or share data with other apps (like camera or email).</p>
+            <p><span class="label">Where it’s used:</span> <code>MainActivity.java</code>, <code>AndroidManifest.xml</code>.</p>
+            <div class="code-block">
+// Explicit: Go to SecondActivity
+Intent intent = new Intent(this, SecondActivity.class);
+startActivity(intent);
+
+// Implicit: Open a URL
+Intent webIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("http://google.com"));
+startActivity(webIntent);
+            </div>
+            <p><span class="label">Practical Example:</span> Clicking a "Sign Up" button opens the Registration Screen.</p>
+            <p><span class="label">Tips & Pitfalls:</span></p>
+            <ul>
+                <li>Don't forget to declare new Activities in <code>AndroidManifest.xml</code>.</li>
+                <li>Use <code>putExtra()</code> to pass simple data (strings, numbers) between activities.</li>
+            </ul>
+            <span class="summary">Summary: The bridge that connects different screens and apps.</span>
+        </div>
+
+        <div id="fragments" class="feature-section">
+            <h2>2. Fragments</h2>
+            <p><span class="label">What it is:</span> A reusable portion of an Activity's UI (like a sub-activity).</p>
+            <p><span class="label">Why it’s used:</span> To build flexible UIs (e.g., separate sections for phones vs. tablets) and reuse UI logic.</p>
+            <p><span class="label">Where it’s used:</span> <code>MyFragment.java</code>, <code>fragment_layout.xml</code>, hosted in <code>MainActivity.java</code>.</p>
+            <div class="code-block">
+// Loading a fragment into a container
+getSupportFragmentManager().beginTransaction()
+    .replace(R.id.fragment_container, new MyFragment())
+    .commit();
+            </div>
+            <p><span class="label">Practical Example:</span> A bottom navigation bar where clicking tabs switches the content area (Home, Profile, Settings) without reloading the whole screen.</p>
+            <p><span class="label">Tips & Pitfalls:</span></p>
+            <ul>
+                <li>Fragments must have an empty public constructor.</li>
+                <li>Use <code>getActivity()</code> carefully; it can be null if the fragment is detached.</li>
+            </ul>
+            <span class="summary">Summary: Modular UI chunks that live inside an Activity.</span>
+        </div>
+
+        <div id="layouts" class="feature-section">
+            <h2>3. Layouts (ConstraintLayout, LinearLayout)</h2>
+            <p><span class="label">What it is:</span> The structure that defines how UI elements are arranged on the screen.</p>
+            <p><span class="label">Why it’s used:</span> To ensure your app looks good on different screen sizes and orientations.</p>
+            <p><span class="label">Where it’s used:</span> <code>res/layout/activity_main.xml</code>.</p>
+            <div class="code-block">
+&lt;!-- LinearLayout: Items in a row/column --&gt;
+&lt;LinearLayout orientation="vertical"&gt; ... &lt;/LinearLayout&gt;
+
+&lt;!-- ConstraintLayout: Items relative to each other --&gt;
+&lt;TextView app:layout_constraintTop_toTopOf="parent" ... /&gt;
+            </div>
+            <p><span class="label">Practical Example:</span> Use <code>LinearLayout</code> for a simple list of buttons. Use <code>ConstraintLayout</code> for a complex login screen with aligned inputs.</p>
+            <p><span class="label">Tips & Pitfalls:</span></p>
+            <ul>
+                <li>Avoid nesting multiple <code>LinearLayouts</code> (bad performance); use <code>ConstraintLayout</code> instead.</li>
+                <li>Use <code>match_parent</code> (fill space) and <code>wrap_content</code> (fit content) wisely.</li>
+            </ul>
+            <span class="summary">Summary: The blueprint for your screen's visual arrangement.</span>
+        </div>
+
+        <div id="styles" class="feature-section">
+            <h2>4. Styles & Themes</h2>
+            <p><span class="label">What it is:</span> A collection of formatting attributes (colors, fonts, sizes).</p>
+            <p><span class="label">Why it’s used:</span> To maintain a consistent look across the entire app and separate design from structure.</p>
+            <p><span class="label">Where it’s used:</span> <code>res/values/themes.xml</code>, <code>res/values/styles.xml</code>.</p>
+            <div class="code-block">
+&lt;!-- In themes.xml --&gt;
+&lt;style name="Theme.MyApp" parent="Theme.MaterialComponents.DayNight.NoActionBar"&gt;
+    &lt;item name="colorPrimary"&gt;@color/purple_500&lt;/item&gt;
+&lt;/style&gt;
+            </div>
+            <p><span class="label">Practical Example:</span> Changing the app's primary color in <code>themes.xml</code> updates the toolbar color on every screen automatically.</p>
+            <p><span class="label">Tips & Pitfalls:</span></p>
+            <ul>
+                <li><strong>Theme</strong> applies to the whole app/activity; <strong>Style</strong> applies to a specific view (like a button).</li>
+                <li>Use Material Design components for built-in modern styles.</li>
+            </ul>
+            <span class="summary">Summary: Global paint and polish for your app's UI.</span>
+        </div>
+
+        <div id="bars" class="feature-section">
+            <h2>5. ProgressBar, RatingBar, SeekBar</h2>
+            <p><span class="label">What it is:</span> Visual indicators for progress, rating, or sliding selection.</p>
+            <p><span class="label">Why it’s used:</span> To give user feedback on loading, collect scores, or adjust values like volume.</p>
+            <p><span class="label">Where it’s used:</span> Layout XML files (e.g., <code>activity_main.xml</code>).</p>
+            <div class="code-block">
+&lt;ProgressBar android:id="@+id/loader" style="?android:attr/progressBarStyle" ... /&gt;
+&lt;RatingBar android:numStars="5" ... /&gt;
+&lt;SeekBar android:max="100" ... /&gt;
+            </div>
+            <p><span class="label">Practical Example:</span> A <code>ProgressBar</code> spinning while logging in; a <code>SeekBar</code> to adjust screen brightness.</p>
+            <p><span class="label">Tips & Pitfalls:</span></p>
+            <ul>
+                <li>Hide <code>ProgressBar</code> (set Visibility to GONE) when loading finishes.</li>
+                <li><code>SeekBar</code> listeners need to handle <code>onProgressChanged</code>.</li>
+            </ul>
+            <span class="summary">Summary: Interactive tools for status, feedback, and adjustments.</span>
+        </div>
+
+        <div id="spinners" class="feature-section">
+            <h2>6. Spinners</h2>
+            <p><span class="label">What it is:</span> A dropdown menu that lets users select one value from a set.</p>
+            <p><span class="label">Why it’s used:</span> To save screen space while offering multiple options.</p>
+            <p><span class="label">Where it’s used:</span> Layout XML and Java Activity (to set the adapter).</p>
+            <div class="code-block">
+Spinner spinner = findViewById(R.id.spinner);
+ArrayAdapter&lt;String&gt; adapter = new ArrayAdapter&lt;&gt;(this,
+    android.R.layout.simple_spinner_item, arrayList);
+spinner.setAdapter(adapter);
+            </div>
+            <p><span class="label">Practical Example:</span> Selecting a "Country" or "Gender" in a signup form.</p>
+            <p><span class="label">Tips & Pitfalls:</span></p>
+            <ul>
+                <li>Requires an <code>Adapter</code> to bridge data to the UI.</li>
+                <li>Handle selection in <code>onItemSelected</code> listener.</li>
+            </ul>
+            <span class="summary">Summary: A space-saving dropdown list for single choices.</span>
+        </div>
+
+        <div id="toggles" class="feature-section">
+            <h2>7. CheckBox & ToggleButton</h2>
+            <p><span class="label">What it is:</span> Two-state buttons (Checked/Unchecked).</p>
+            <p><span class="label">Why it’s used:</span> <code>CheckBox</code> for multiple selections; <code>ToggleButton</code> (or Switch) for turning settings on/off.</p>
+            <p><span class="label">Where it’s used:</span> Settings screens, forms.</p>
+            <div class="code-block">
+&lt;CheckBox android:text="I agree to terms" ... /&gt;
+&lt;ToggleButton android:textOn="On" android:textOff="Off" ... /&gt;
+            </div>
+            <p><span class="label">Practical Example:</span> <code>CheckBox</code> for "Select toppings" (Pizza app). <code>ToggleButton</code> for "Enable Wi-Fi".</p>
+            <p><span class="label">Tips & Pitfalls:</span></p>
+            <ul>
+                <li>Use <code>CheckBox</code> when users can pick multiple items.</li>
+                <li>Use <code>Switch</code> (modern Toggle) for instant settings changes.</li>
+            </ul>
+            <span class="summary">Summary: Simple inputs for Yes/No or On/Off choices.</span>
+        </div>
+
+        <div id="media" class="feature-section">
+            <h2>8. Audio & Video Features</h2>
+            <p><span class="label">What it is:</span> Components to play sound and video files.</p>
+            <p><span class="label">Why it’s used:</span> To create media apps, add sound effects, or play tutorials.</p>
+            <p><span class="label">Where it’s used:</span> <code>MediaPlayer</code> class, <code>VideoView</code> in XML.</p>
+            <div class="code-block">
+MediaPlayer mediaPlayer = MediaPlayer.create(this, R.raw.song);
+mediaPlayer.start(); // Play audio
+
+VideoView videoView = findViewById(R.id.videoView);
+videoView.setVideoPath("android.resource://" + getPackageName() + "/" + R.raw.video);
+videoView.start();
+            </div>
+            <p><span class="label">Practical Example:</span> Playing a "Success" sound when a task is completed.</p>
+            <p><span class="label">Tips & Pitfalls:</span></p>
+            <ul>
+                <li>Always release <code>MediaPlayer</code> resources in <code>onDestroy()</code> to prevent memory leaks.</li>
+                <li>Internet permission is needed for streaming media.</li>
+            </ul>
+            <span class="summary">Summary: Tools to bring sight and sound to your app.</span>
+        </div>
+
+        <div id="dialogs" class="feature-section">
+            <h2>9. Dialog Boxes</h2>
+            <p><span class="label">What it is:</span> A small window that prompts the user to make a decision or enter additional information.</p>
+            <p><span class="label">Why it’s used:</span> To capture focus for critical actions without leaving the current screen.</p>
+            <p><span class="label">Where it’s used:</span> Triggered from Java Activity.</p>
+            <div class="code-block">
+new AlertDialog.Builder(this)
+    .setTitle("Delete?")
+    .setMessage("Are you sure?")
+    .setPositiveButton("Yes", (dialog, which) -> { /* delete code */ })
+    .show();
+            </div>
+            <p><span class="label">Practical Example:</span> A "Confirm Exit" popup when pressing the back button.</p>
+            <p><span class="label">Tips & Pitfalls:</span></p>
+            <ul>
+                <li>Don't overuse dialogs; they interrupt the user flow.</li>
+                <li>Use Custom Dialogs if you need complex inputs (like a login popup).</li>
+            </ul>
+            <span class="summary">Summary: Popups for confirmation, alerts, or quick inputs.</span>
+        </div>
+
+        <div id="notifications" class="feature-section">
+            <h2>10. Notifications</h2>
+            <p><span class="label">What it is:</span> A message that appears outside your app's UI (in the status bar).</p>
+            <p><span class="label">Why it’s used:</span> To inform users of events even when the app is closed.</p>
+            <p><span class="label">Where it’s used:</span> <code>NotificationManager</code>, <code>NotificationChannel</code> (Java).</p>
+            <div class="code-block">
+NotificationCompat.Builder builder = new NotificationCompat.Builder(this, "CHANNEL_ID")
+    .setSmallIcon(R.drawable.ic_alert)
+    .setContentTitle("New Message")
+    .setContentText("Hello World!")
+    .setPriority(NotificationCompat.PRIORITY_DEFAULT);
+            </div>
+            <p><span class="label">Practical Example:</span> Receiving a "Your taxi has arrived" alert.</p>
+            <p><span class="label">Tips & Pitfalls:</span></p>
+            <ul>
+                <li>Android 8.0+ requires a <code>NotificationChannel</code> setup.</li>
+                <li>Don't spam users; only notify for important events.</li>
+            </ul>
+            <span class="summary">Summary: System-wide alerts to grab user attention.</span>
+        </div>
+
+        <div id="toast" class="feature-section">
+            <h2>11. Toast Messages</h2>
+            <p><span class="label">What it is:</span> A small popup feedback message that disappears automatically.</p>
+            <p><span class="label">Why it’s used:</span> To show unobtrusive status updates.</p>
+            <p><span class="label">Where it’s used:</span> Java Activity.</p>
+            <div class="code-block">
+Toast.makeText(this, "Saved Successfully!", Toast.LENGTH_SHORT).show();
+            </div>
+            <p><span class="label">Practical Example:</span> Showing "Connected to Internet" or "Message Sent" at the bottom of the screen.</p>
+            <p><span class="label">Tips & Pitfalls:</span></p>
+            <ul>
+                <li>Keep text short.</li>
+                <li>Do not use for critical information (user might miss it).</li>
+            </ul>
+            <span class="summary">Summary: Quick, disappearing feedback bubbles.</span>
+        </div>
+
+        <div id="menus" class="feature-section">
+            <h2>12. Menus (Options, Popup, Context)</h2>
+            <p><span class="label">What it is:</span> Lists of actions available to the user.</p>
+            <p><span class="label">Why it’s used:</span> To organize secondary actions without cluttering the screen.</p>
+            <p><span class="label">Where it’s used:</span> <code>res/menu/my_menu.xml</code>, <code>onCreateOptionsMenu</code> (Java).</p>
+            <div class="code-block">
+@Override
+public boolean onCreateOptionsMenu(Menu menu) {
+    getMenuInflater().inflate(R.menu.main_menu, menu);
+    return true;
+}
+            </div>
+            <p><span class="label">Practical Example:</span> The 3-dot menu in the top corner containing "Settings" and "Log Out".</p>
+            <p><span class="label">Tips & Pitfalls:</span></p>
+            <ul>
+                <li><strong>Options Menu:</strong> Global actions (Search, Settings).</li>
+                <li><strong>Context Menu:</strong> Actions for a specific item (Long-press on a list item to Delete).</li>
+            </ul>
+            <span class="summary">Summary: Hidden lists of actions to keep UI clean.</span>
+        </div>
+
+        <div id="other" class="feature-section">
+            <h2>13. Other Useful Features</h2>
+            <ul>
+                <li><strong>RecyclerView + Adapter:</strong>
+                    <br><em>Role:</em> Efficiently displays large lists of data (like contacts or news feed). Reuses views to save memory.
+                </li>
+                <li><strong>Permissions (Runtime):</strong>
+                    <br><em>Role:</em> Asking user approval for sensitive features (Camera, Location) while the app is running (required for Android 6.0+).
+                </li>
+                <li><strong>SharedPreferences:</strong>
+                    <br><em>Role:</em> Saves small data (like "IsLoggedIn = true" or "Dark Mode = On") permanently on the phone.
+                </li>
+                <li><strong>Services:</strong>
+                    <br><em>Role:</em> Runs tasks in the background without UI. <strong>Foreground:</strong> Music player (user knows). <strong>Background:</strong> Data sync (user doesn't see).
+                </li>
+            </ul>
+        </div>
+
+        <div id="filemap" class="file-map">
+            <h2 style="margin-top:0; border-bottom: 2px solid #fbc02d; color: #f57f17;">Project File Map</h2>
+            <p><strong>AndroidManifest.xml:</strong> The rulebook. Defines app name, permissions, and activities.</p>
+            <p><strong>MainActivity.java:</strong> The brain. Handles logic for the main screen.</p>
+            <p><strong>activity_main.xml:</strong> The face. Defines the layout/design of the main screen.</p>
+            <p><strong>res/layout/:</strong> Folder for all XML design files.</p>
+            <p><strong>res/drawable/:</strong> Folder for images and custom shapes/icons.</p>
+            <p><strong>res/values/strings.xml:</strong> Stores all text (good for translation).</p>
+            <p><strong>res/values/colors.xml:</strong> Stores color codes used in the app.</p>
+            <p><strong>build.gradle (Module):</strong> The builder. Lists libraries/dependencies and app version info.</p>
+        </div>
+
+    </div>
+</body>
+</html>
